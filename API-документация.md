@@ -1,0 +1,29 @@
+# API
+
+* Endpoint: GET /recommendation/<user_id>
+* Response (200 OK):
+<pre>
+    json
+     {<br>
+        "user_id": "<user_id>",<br>
+        "recommendations": [<br>
+           {<br>
+              "name": "<product_name>",<br>
+              "id": "<product_id>",<br>
+              "text": "<description>"<br>
+          }<br>
+       ]<br>
+    }
+</pre>
+
+
+* Особенности:
+> Если рекомендаций нет — массив recommendations пустой.
+> Учитываются как фиксированные, так и динамические правила.
+
+2.2. Управление динамическими правилами
+
+* Создание правила: POST /rule
+> Ответ: 200 OK с полным объектом правила.
+* Удаление правила: DELETE /rule/<id>
+* Получение списка правил: GET /rule
